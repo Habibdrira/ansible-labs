@@ -1,0 +1,13 @@
+---
+- name: Afficher les utilisateurs avec registres
+  hosts: all
+  gather_facts: yes
+  
+  tasks:
+    - name: Obtenir la liste des utilisateurs
+      command: "cut -d: -f1 /etc/passwd"
+      register: users_result
+    
+    - name: Afficher les utilisateurs
+      debug:
+        var: users_result.stdout_lines

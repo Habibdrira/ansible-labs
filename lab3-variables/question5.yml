@@ -1,0 +1,10 @@
+---
+- name: Redémarrer si Debian 7 ou CentOS 6
+  hosts: all
+  gather_facts: yes
+  become: yes
+  
+  tasks:
+    - name: Redémarrer la machine
+      command: /sbin/shutdown -r +1
+      when: (ansible_facts.distribution == "Debian" and ansible_facts.distribution_major_version == "7") or (ansible_facts.distribution == "CentOS" and ansible_facts.distribution_major_version == "6")

@@ -1,0 +1,6 @@
+---
+- hosts: workers
+  name: Déploiement de l'application Apache avec un rôle
+  become: yes
+  roles:
+    - apache-simple

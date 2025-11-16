@@ -1,0 +1,6 @@
+---
+- name: Create custom /etc/issue file
+  hosts: all
+  become: true
+  roles:
+    - custom_issue

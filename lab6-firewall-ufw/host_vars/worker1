@@ -1,0 +1,6 @@
+---
+allow_http: true
+allow_https: true
+custom_ports:
+  - 8080
+  - 3000

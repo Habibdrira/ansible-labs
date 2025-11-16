@@ -1,0 +1,41 @@
+---
+- name: Configure webserver with nginx
+  hosts: webservers
+  become: true
+  tasks:
+    - name: Install nginx
+      apt:
+        name: "nginx"
+        state: present
+        update_cache: no
+
+    - name: Copy nginx config file
+      copy:
+        src: 'nginx.conf'
+        dest: '/etc/nginx/nginx.conf'  # Cible explicite pour remplacer le fichier principal
+        force: yes
+        backup: yes  # Sauvegarde du fichier original
+
+    - name: Copy index.html file
+      copy:
+        src: 'index.html'
+        dest: '/usr/share/nginx/html'
+        force: yes
+
+    - name: Open port 80 on UFW
+      ufw:
+        rule: allow
+        port: '80'
+        proto: tcp
+
+    - name: Test nginx configuration
+      command: nginx -t
+      register: nginx_test
+      changed_when: false  # N'indique pas de changement
+      failed_when: nginx_test.rc != 0  # Échoue si le test rate
+
+    - name: Restart nginx
+      systemd:
+        name: nginx
+        state: restarted
+        enabled: yes

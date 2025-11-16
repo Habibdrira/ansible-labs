@@ -1,0 +1,11 @@
+---
+- name: Afficher la valeur d'une variable var
+  hosts: all
+  gather_facts: no
+  vars:
+    var: "Valeur de ma variable"
+  
+  tasks:
+    - name: Afficher var avec debug
+      debug:
+        var: var

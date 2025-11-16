@@ -1,0 +1,11 @@
+---
+- name: Test de la hiérarchie des variables
+  hosts: all
+  gather_facts: no
+  vars:
+    var: "playbookvar"
+  
+  tasks:
+    - name: Afficher la valeur de la variable var
+      debug:
+        msg: "La valeur de var est : {{ var }}"

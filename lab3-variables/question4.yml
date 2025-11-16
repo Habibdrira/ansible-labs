@@ -1,0 +1,13 @@
+---
+- name: Afficher OS et répertoires personnels
+  hosts: all
+  gather_facts: yes
+  
+  tasks:
+    - name: Afficher le type d'OS
+      debug:
+        msg: "OS Family: {{ ansible_facts.os_family }}, Distribution: {{ ansible_facts.distribution }}"
+    
+    - name: Afficher le répertoire personnel
+      debug:
+        msg: "HOME: {{ ansible_facts.env.HOME }}, Utilisateur: {{ ansible_facts.user_id }}"

@@ -1,0 +1,4 @@
+---
+# Variables spécifiques au rôle
+
+httpd_service_name: apache2

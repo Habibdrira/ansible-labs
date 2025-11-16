@@ -1,0 +1,13 @@
+---
+- name: Afficher les informations réseau
+  hosts: all
+  gather_facts: yes
+  
+  tasks:
+    - name: Afficher IP, MAC, interface et passerelle
+      debug:
+        msg: |
+          Adresse IP: {{ ansible_default_ipv4.address }}
+          Adresse MAC: {{ ansible_default_ipv4.macaddress }}
+          Interface: {{ ansible_default_ipv4.interface }}
+          Passerelle: {{ ansible_default_ipv4.gateway }}

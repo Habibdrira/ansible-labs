@@ -1,0 +1,7 @@
+---
+# Gestionnaires pour le rôle apache-simple
+
+- name: Redémarrer le service Apache
+  service:
+    name: "{{ httpd_service_name }}"
+    state: restarted

@@ -1,0 +1,6 @@
+---
+- name: Configuration du firewall UFW
+  hosts: all
+  become: yes
+  roles:
+    - ufw_firewall

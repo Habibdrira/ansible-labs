@@ -1,0 +1,11 @@
+---
+- name: Redémarrer httpd si Debian 6 ou CentOS 7
+  hosts: all
+  gather_facts: yes
+  become: yes
+  
+  tasks:
+    - name: Redémarrer httpd
+      command: systemctl restart httpd
+      when: (ansible_facts.distribution == "Debian" and ansible_facts.distribution_major_version == "6") or (ansible_facts.distribution == "CentOS" and ansible_facts.distribution_major_version == "7")
+      ignore_errors: yes

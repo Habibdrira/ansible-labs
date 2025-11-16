@@ -1,0 +1,9 @@
+---
+- name: Afficher le contenu des facts
+  hosts: all
+  gather_facts: yes
+  
+  tasks:
+    - name: Afficher tous les facts
+      debug:
+        var: ansible_facts

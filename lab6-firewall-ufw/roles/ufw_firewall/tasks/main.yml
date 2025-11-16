@@ -1,0 +1,55 @@
+---
+- name: Installation du paquet UFW
+  apt:
+    name: "{{ ufw_package }}"
+    state: present
+    update_cache: yes
+  tags: base
+
+- name: Configuration des politiques par défaut
+  ufw:
+    direction: "{{ item.direction }}"
+    policy: "{{ item.policy }}"
+  loop:
+    - { direction: 'incoming', policy: "{{ ufw_default_incoming_policy }}" }
+    - { direction: 'outgoing', policy: "{{ ufw_default_outgoing_policy }}" }
+  notify: reload ufw
+  tags: base
+
+- name: Autoriser SSH
+  ufw:
+    rule: allow
+    port: "{{ ufw_ssh_port }}"
+    proto: tcp
+  tags: base
+
+- name: Autoriser HTTP
+  ufw:
+    rule: allow
+    port: '80'
+    proto: tcp
+  tags: web
+  when: allow_http | default(false)
+
+- name: Autoriser HTTPS
+  ufw:
+    rule: allow
+    port: '443'
+    proto: tcp
+  tags: web
+  when: allow_https | default(false)
+
+- name: Règles applicatives personnalisées
+  ufw:
+    rule: allow
+    port: "{{ item }}"
+    proto: tcp
+  loop: "{{ custom_ports | default([]) }}"
+  tags:
+    - apps
+    - custom
+
+- name: Activer UFW
+  ufw:
+    state: enabled
+  tags: base

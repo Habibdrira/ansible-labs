@@ -1,0 +1,28 @@
+---
+# Tâches principales du rôle apache-simple
+
+- name: Installer les paquets Apache
+  apt:
+    name:
+      - apache2
+      - libapache2-mod-wsgi-py3
+    state: present
+    update_cache: yes
+
+- name: S'assurer qu'Apache est démarré et activé
+  service:
+    name: "{{ httpd_service_name }}"
+    state: started
+    enabled: yes
+
+- name: Configurer le port d'écoute d'Apache dans ports.conf
+  lineinfile:
+    path: /etc/apache2/ports.conf
+    regexp: '^Listen '
+    line: 'Listen {{ apache_webserver_port }}'
+  notify: Redémarrer le service Apache
+
+- name: Copier la page d'accueil
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html

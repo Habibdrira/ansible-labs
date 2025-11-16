@@ -1,0 +1,22 @@
+# sync_time.yml
+- name: Configure NTP time synchronization
+  hosts: all
+  become: true
+  tasks:
+    - name: Install the required ntp package
+      apt:
+        name: ntp
+        state: present
+
+    - name: Configure NTP with pool.ntp.org
+      lineinfile:
+        path: /etc/ntp.conf
+        regexp: '^server'
+        line: 'server pool.ntp.org iburst'
+        state: present
+
+    - name: Restart NTP service
+      service:
+        name: ntp
+        state: restarted
+        enabled: true

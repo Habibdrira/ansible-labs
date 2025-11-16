@@ -1,0 +1,9 @@
+---
+# Variables par défaut pour le rôle apache-simple
+
+apache_test_message: "Ceci est un message de test"
+apache_webserver_port: 8080
+
+httpd_packages:
+  - apache2
+  - python3-mod_wsgi
